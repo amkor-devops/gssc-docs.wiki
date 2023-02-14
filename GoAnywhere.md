@@ -71,9 +71,11 @@ $./goanywhere.sh stop
 #unzip upgrade file in the upgrader directory {inst_dir/upgrader}
 $unzip gaupgrader.zip
 
-#
+#make upgrade script executable
+$chmod +x gaupgrade.sh
 
+#start upgrade 
+./gaupgrade.sh
 
 ```
-
 
