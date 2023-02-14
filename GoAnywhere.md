@@ -41,10 +41,7 @@ Type=forking
 User=root
 Group=root
 WorkingDirectory=/usr/local/HelpSystems/GoAnywhere
-# My executable is a shell rather than the actual shell script, goanywhere.sh.
-# This is a workaround for the way goanywhere.sh is written, expecting to be run from the installation directory,
-# using a relative path. The executable in a systemd unit file has to include an absolute path. I wanted to avoid
-# modifying the shell script to make unit file upgrade-friendly. 
+
 ExecStart=/bin/sh goanywhere.sh start
 ExecStop=/bin/sh goanywhere.sh stop
 Restart=on-abort
@@ -52,7 +49,6 @@ Restart=on-abort
 StandardOutput=null
 StandardError=null
 TimeoutSec=300
-# goanywhere.sh is just starting a Tomcat application; this gives you correct exit status
 SuccessExitStatus=143
 
 ```
