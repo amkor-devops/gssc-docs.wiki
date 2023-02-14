@@ -25,5 +25,9 @@ Partition the Disk
 Change root password
 - Add admin user (optional)
 
-### Linux Hardening
+### Automatic Installation
+Check this link to get started 
+[pykickstart](https://pykickstart.readthedocs.io/en/latest/).
+
+
 
