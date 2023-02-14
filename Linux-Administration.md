@@ -5,8 +5,8 @@ Linux (RHEL/Oracle) can be installed using the Graphical install or automaticall
 1. Boot using ISO image downloaded from [download](https://yum.oracle.com/oracle-linux-isos.html).
 2. Choose appropriate keyboard layout and language.
 3. Configure network.
-* Use static configuration.
-* Add hostname (optional).
+>  Use static configuration.
+>  Add hostname (optional).
 4. Configure Time and Date.
 - Choose appropriate location
 - Change NTP depending on the location (*.ds.amkor.com).
