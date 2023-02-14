@@ -1,5 +1,5 @@
-# Installation
-## GoAnywhere MFT
+# GoAnywhere MFT
+## Installation
 
 Prerequisite
 1. root access
@@ -53,5 +53,27 @@ SuccessExitStatus=143
 
 ```
 
+## Upgrade
+Prerequisite
+1. root access
+2. upgrade file from the goanywhre portal
+3. check if there is sufficient disk space
+
+**_NOTE:_**  Make sure to read the documentation if there are config changes. 
+
+
+```
+#stop gamft service
+$systemctl stop gamft.service 
+#or
+$./goanywhere.sh stop
+
+#unzip upgrade file in the upgrader directory {inst_dir/upgrader}
+$unzip gaupgrader.zip
+
+#
+
+
+```
 
 
