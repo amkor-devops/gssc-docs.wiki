@@ -1,7 +1,7 @@
 # Installation
 Linux (RHEL/Oracle) can be installed using the Graphical install or automatically using Pykickstart.
 
-## Graphical Installer
+Graphical Installer
 1. Boot using ISO image downloaded from [download](https://yum.oracle.com/oracle-linux-isos.html).
 2. Choose appropriate keyboard layout and language.
 3. Configure network.
