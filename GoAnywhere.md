@@ -56,11 +56,11 @@ SuccessExitStatus=143
 ## Upgrade
 Prerequisite
 1. root access
-2. upgrade file from the goanywhre portal
+2. upgrade file from the goanywhere portal
 3. check if there is sufficient disk space
+4. check if there is active job in the dashboard
 
 **_NOTE:_**  Make sure to read the documentation if there are config changes. 
-
 
 ```
 #stop gamft service
@@ -79,3 +79,32 @@ $chmod +x gaupgrade.sh
 
 ```
 
+# GoAnywhere Gateway
+## Installation
+
+Prerequisite
+1. root access
+2. change SSH default port
+3. selinux enabled
+4. iptable configured
+5. public IP
+6. DNS Record (optional)
+
+To get started see link [https://my.goanywhere.com/webclient/Login.xhtml](https://my.goanywhere.com/webclient/Login.xhtml).
+
+Documentations and installer/upgrade file can be found here.
+
+Same with goanywhere mft installation but this time you need to supply local and public ip (dns record if available).
+
+Gateway can be starded using init and systemd.
+```
+$/etc/init.d/gagatewayd start
+$systemctl start gagatewayd 
+
+```
+
+## Upgrade
+Prerequisite
+1. root access
+2. upgrade file from the goanywhere portal
+3. check if there is sufficient disk space
