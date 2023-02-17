@@ -79,6 +79,11 @@ $chmod +x gaupgrade.sh
 
 ```
 
+Post-upgrade; login to GoAnywhere Dashboard and verify:
+1. gateway is connected
+2. services are running
+3. jobs and scheduler are running
+
 # GoAnywhere Gateway
 ## Installation
 
