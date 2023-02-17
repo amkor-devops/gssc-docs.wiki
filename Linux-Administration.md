@@ -44,6 +44,24 @@ Create a backup channel it can be local or cloud (aws), then edit cron depending
 Check backup weekly and perform backup integrity check. Simulate the backup in your local or in development invironment
 
 # Logging
-This process is still ongoing/development.
+
+## Syslog
+**_NOTE:_**  This process is still ongoing/development. 
+[http://10.157.111.9:9000/](http://10.157.111.9:9000/)
+
+## Log Rotation
+Make sure that logrotate is installed every Linux provision.
+
+Config can be set in /etc/logrotate.conf or /etc/logrotate.d
+``` 
+rotate 4 
+weekly 
+```
+
+This config retains 4 file and frequency is every 4 weeks.
+
+
+
+
 
 
