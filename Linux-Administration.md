@@ -29,5 +29,21 @@ Change root password
 Check this link to get started 
 [pykickstart](https://pykickstart.readthedocs.io/en/latest/).
 
+# Backup
+Tool used for backup is [RCLONE](https://rclone.org/) which is  a fork of rsync.
+
+# Setup 
+Use the install script in [here](https://rclone.org/install/) or add repo and install package.  
+Create a backup channel it can be local or cloud (aws), then edit cron depending on the backup frequency
+
+```
+#cron setup
+* * * * * {local_dir} backup_channel:\{backup_dir}
+```
+
+Check backup weekly and perform backup integrity check. Simulate the backup in your local or in development invironment
+
+# Logging
+This process is still ongoing/development.
 
 
