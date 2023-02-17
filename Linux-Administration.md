@@ -29,7 +29,7 @@ Change root password
 Check this link to get started 
 [pykickstart](https://pykickstart.readthedocs.io/en/latest/).
 
-# Backup
+# Backup - Recovery
 Tool used for backup is [RCLONE](https://rclone.org/) which is  a fork of rsync.
 
 # Setup 
@@ -59,6 +59,24 @@ weekly
 ```
 
 This config retains 4 file and frequency is every 4 weeks.
+
+
+# TLS/SSL
+To generate CSR; Openssl tool will be use. 
+
+`openssl req -new -newkey rsa:2048 -nodes -keyout server.key -out server.csr `
+
+Send CSR to signing authority. Then convert to necessary format.
+
+```
+#convert der to pem
+openssl x509 -inform der -in server_DER.cer -out server_.pem
+#convert pem to pkcs12 (keystore)
+openssl pkcs12 -export -in server_.pem -inkey server_.key -out server_.p12 -name server_ -passin pass:Amkor123! -passout pass:Amkor123! 
+#create js truststore (java_path/keytool)
+/usr/bin/keytool -importkeystore -srckeystore server_.p12 -srcstoretype PKCS12   -alias server_ -deststorepass Amkor123! -destkeypass Amkor123! -destkeystore jktusftp01.jks # CHANGE PASSWORD "Amkor123!" TO STRONG PASSWORD
+/usr/bin/keytool -importkeystore -srckeystore server_.jks -destkeystore server_.jks -deststoretype pkcs12
+```
 
 
 
