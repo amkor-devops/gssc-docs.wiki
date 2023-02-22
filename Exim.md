@@ -1,6 +1,6 @@
 # Installation
 Prerequisite
-1. Make sure a Public IP is NAT'ed to the Server
+1. Make sure a Public IP is NAT'd to the Server
 2. A DNS (A) record is assigned to that IP
 3. Firewall/Iptable to allow SMTP (25,465,587)
 4. Optional but advisable - enable **selinux** since server is in DMZ
