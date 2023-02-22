@@ -113,3 +113,21 @@ Prerequisite
 1. root access
 2. upgrade file from the goanywhere portal
 3. check if there is sufficient disk space
+
+## Rollback
+Prerequisite
+1. Created a recent backup from the dashboard or use the latest database backup.
+2. A folder backup is created every upgrade is done. Secure that directory.
+
+Rename the folder in the current directory and copy the folder and file in the backup folder.
+```
+$ for f in $(find . -type f); do mv $f ${f}.bak; done
+$ cp -r ./backup/upgradeXXX/* .
+```
+
+Copy and unzip the backup database (derby).
+
+```
+$ unzip goanywherexxxx.zip -d ./userdata/database/
+``` 
+
