@@ -3,6 +3,7 @@ Prerequisite
 1. Make sure a Public IP is NAT'ed to the Server
 2. A DNS (A) record is assigned to that IP
 3. Firewall/Iptable to allow SMTP (25,465,587)
+4. Optional but advisable - enable **selinux** since server is in DMZ
 
 Add EPEL repo. See link below.
 
@@ -41,7 +42,6 @@ $ systemctl enable --now exim
 To test install s-nail or sendmail
 
 ```
-$ exim -v email@example.com
 $ echo "test" | mail -s "Success" email@examplecom
 ```
 
@@ -52,3 +52,12 @@ Package can be upgraded using dnf or yum.
 All logs can be viewed in /var/log/exim.
 
 If mail is not sending, please make sure the prerequisite is met. 
+
+
+You can use this command to test if exim is sending email
+```
+$ exim -v email@example.com
+From: sender@example.com
+Subject: Test Exim
+# Press Ctrl+D
+```
