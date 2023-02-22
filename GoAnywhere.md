@@ -135,3 +135,13 @@ Copy and unzip the backup database (derby).
 $ unzip goanywherexxxx.zip -d ./userdata/database/
 ``` 
 
+## Logging and Monitoring
+
+Syslog is enabled and configured to send to QRADAR. 
+
+Monitoring is enabled in Zabbix. 
+
+Template used are:
+1. Linux Agent
+2. HTTPS 8001
+3. ICMP Ping
