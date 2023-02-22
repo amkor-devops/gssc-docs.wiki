@@ -114,6 +114,10 @@ Prerequisite
 2. upgrade file from the goanywhere portal
 3. check if there is sufficient disk space
 
+Same with the MFT upgrade, download the upgrade file and put it in the upgrader directory. Update JRE and start the upgrade.
+
+Start the service and make sure it is accessible outside and inside the domain.
+
 ## Rollback
 Prerequisite
 1. Created a recent backup from the dashboard or use the latest database backup.
