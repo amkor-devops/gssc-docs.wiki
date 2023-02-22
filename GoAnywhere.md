@@ -118,6 +118,20 @@ Same with the MFT upgrade, download the upgrade file and put it in the upgrader 
 
 Start the service and make sure it is accessible outside and inside the domain.
 
+## Backup
+Prerequisite
+1. rsync or rclone installed
+2. mount a nfs or create ssh config for rsync 
+
+Backup whole application directory.
+```
+$ rsync -aAXv /usr/local/HelpDesk/GoAnwhere/ {backup_dir}
+
+```
+
+A database backup can be created using GoAnywhere MFT. 
+
+
 ## Rollback
 Prerequisite
 1. Created a recent backup from the dashboard or use the latest database backup.
