@@ -118,7 +118,7 @@ Same with the MFT upgrade, download the upgrade file and put it in the upgrader 
 
 Start the service and make sure it is accessible outside and inside the domain.
 
-## Backup
+# Backup
 Prerequisite
 1. rsync or rclone installed
 2. mount a nfs or create ssh config for rsync 
@@ -132,7 +132,7 @@ $ rsync -aAXv /usr/local/HelpDesk/GoAnwhere/ {backup_dir}
 A database backup can be created using GoAnywhere MFT. 
 
 
-## Rollback
+# Rollback
 Prerequisite
 1. Created a recent backup from the dashboard or use the latest database backup.
 2. A folder backup is created every upgrade is done. Secure that directory.
@@ -149,7 +149,7 @@ Copy and unzip the backup database (derby).
 $ unzip goanywherexxxx.zip -d ./userdata/database/
 ``` 
 
-## Logging and Monitoring
+# Logging and Monitoring
 
 Syslog is enabled and configured to send to QRADAR. 
 
