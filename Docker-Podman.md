@@ -254,6 +254,7 @@ networks:
 First you need to create a account in [dockerhub](https://hub.docker.com/).
 
 Once registered login in terminal using this command.
+
 `docker login`
 
 This will come in handy if you will be uploading images from development team or from your own docker build to registry.
@@ -261,7 +262,7 @@ This will come in handy if you will be uploading images from development team or
 To push image to registry.
 
 ```
-$ docker image tag "image" image_name:tag
+$ docker image tag "image-id" image_name:tag
 $ docker push image_name:tag
 ```
 
