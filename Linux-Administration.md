@@ -58,7 +58,7 @@ rotate 4
 weekly 
 ```
 
-This config retains 4 file and frequency is every 4 weeks.
+This config retains 4 file and frequency is every week.
 
 
 # TLS/SSL
