@@ -17,13 +17,13 @@
 `nifi.sensitive.props.key=superlong12characterkey`
 
 4. Open a terminal.
-5. Navigate to install directory and run batch file.
+5. Navigate to bin directory and run batch file.
 
 ```
 $ cd {install_dir}\nifi\bin
-$ un-nifi.bat
+$ run-nifi.bat
 ```
-5. Open web browser https:\\\hostname:8080
+5. Open web browser http:\\\hostname:8080
 6. Optional - create a stop batch file.
 
 stop-nifi.bat
@@ -82,8 +82,8 @@ popd
 
 
 # TLS/SSL Termination
-1. Make sure nifi stop not running.
-1. Navigate to nifi/conf and edit nifi.properties. 
+1. Make sure nifi is not running.
+2. Navigate to nifi/conf and edit nifi.properties. 
 
 ```
 nifi.remote.input.secure=true
@@ -100,7 +100,22 @@ nifi.security.truststoreType=JKS
 nifi.security.truststorePasswd=strongpassword
 
 ```
-2. 
+
+3. Open a terminal.
+4. Navigate to bin directory and run batch file.
+```
+$ cd {install_dir}\nifi\bin
+$ run-nifi.bat
+```
+
+5. On the first run with HTTP configured. Nifi will generate admin and password.
+6. Navigate to logs and open nifi-app.log.
+```
+Generated Username [USERNAME]
+Generated Password [PASSWORD]
+```
+
+7. Open web browser https:\\\hostname:8443
 
 
 Sample nifi.properties file.
@@ -465,4 +480,15 @@ nifi.performance.tracking.percentage=0
 #   nifi.nar.library.provider.nifi-registry.url=http://localhost:18080
 ```
 
+# Logging and Monitoring
+Logs can be found in Nifi\logs. But this logs only the mostly process of tomcat.
+
+Jobs would need additional tweak from the application owner.
+
+Nifi is monitored in Zabbix.
+
+Template used:
+1. ICMP Ping
+2. Windows Zabbix Agent
+3. HTTPS 8443
  
