@@ -43,10 +43,68 @@ volume_data:/var/opt/zabbix-server/enc:/var/lib/zabbix/enc:ro
 
 ```
 
+### Port Forwarding
+To port forward a port from container to host, here is the format.
 
-This docker-compose will cover volume, network, port-forwardin, image, and registry.
+`host:container`
 
-This yaml file uses a manual created network "zabbix_network". 
+```
+ports:
+   - '3306:3306'
+```
+
+### Image
+Images can be find in public registry like dockerhub and opensuse registry.
+
+It can be define using the registry name plus the tag/version.
+
+`image: nginx:latest`
+
+### Environmental Variable
+Variable can be set directly to the compose file or run command but it is insecure in a production environment.
+
+The address this you can use .env file.
+
+```
+#direct way
+$ docker run --name some-nginx -d -p 8080:80 -e NGINX_HOST=foobar.com some-content-nginx
+
+environment:
+      - MYSQL_USER=zabbix
+      - MYSQL_DATABASE=zabbixdb
+
+#.env file
+env_file:
+      - ./.env_proxy
+```
+Sample .env file.
+
+```
+ZBX_HOSTNAME: muzabpprx01
+ZBX_SERVER_HOST: auatiapp01.amkor.com
+DB_SERVER_HOST: muzabpsql01.my.ds.amkor.com
+MYSQL_USER: root
+MYSQL_PASSWORD: omd#d93Z#5PU
+MYSQL_DATABASE: zabbix_proxy
+ZBX_TIMEOUT: 7
+ZBX_STARTPOLLERS: 100
+ZBX_STARTPOLLERSUNREACHABLE: 50
+ZBX_STARTPINGERS: 50
+ZBX_STARTTRAPPERS: 10
+ZBX_STARTDISCOVERERS: 15
+ZBX_STARTHTTPPOLLERS: 5
+ZBX_CACHESIZE: 512M
+ZBX_HISTORYCACHESIZE: 256M
+ZBX_HISTORYINDEXCACHESIZE: 128M
+ZBX_CONFIGFREQUENCY: 1800
+ZBX_PROXYMODE: 0
+ZBX_JAVAGATEWAY_ENABLE: true
+ZBX_JAVAGATEWAY: zabbix_java_gateway
+ZBX_JAVAGATEWAYPORT: 10052
+ZBX_STARTJAVAPOLLERS: 0
+```
+
+
 
 ```
 version: '3.8'
