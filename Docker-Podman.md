@@ -255,7 +255,7 @@ First you need to create a account in [dockerhub](https://hub.docker.com/).
 
 Once registered login in terminal using this command.
 
-`docker login`
+`$ docker login`
 
 This will come in handy if you will be uploading images from development team or from your own docker build to registry.
 
@@ -272,8 +272,14 @@ To check the logs of a container you can use docker or compose command.
 $ docker log "container_name"
 $ docker-compose logs
 $ docker-compose logs "service_name"
-
 ``
+
+# Housekeeping
+```
+$ docker volume prune
+$ docker image prune
+```
+
 # Monitoring
 Docker is fully monitored by Zabbix.
 
