@@ -19,7 +19,8 @@ Add this in the default configuration (/etc/exim/exim.conf).
 Create a file which contains all allowed hosts "/etc/exim/allowed_hosts".
 
 ```
-primary_hostname = FQDN
+primary_hostname = hostname/fqdn
+domainlist local_domains = @ : localhost : localhost.localdomain : hostname/fqdn
 hostlist relay_from_hosts = /etc/exim/allowed_hosts
 
 smarthost:
