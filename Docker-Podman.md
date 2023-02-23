@@ -16,7 +16,7 @@ Start Service
 # Upgrade 
 Use package manager to upgrade.
 
-# Run/Build/Deploy
+# Run - Deploy
 To get started lets run a simple nginx webserver.
 
 `docker run --name some-nginx -d -p 8080:80 some-content-nginx`
@@ -77,6 +77,7 @@ environment:
 env_file:
       - ./.env_proxy
 ```
+
 Sample .env file.
 
 ```
@@ -104,7 +105,36 @@ ZBX_JAVAGATEWAYPORT: 10052
 ZBX_STARTJAVAPOLLERS: 0
 ```
 
+# Command
+You can specify a command after deployment. It can be use also to overwrite the entry_point command.
 
+Like this example in mysql container that set configuration.
+```
+command:
+   - mysqld
+   - --character-set-server=utf8
+   - --collation-server=utf8_bin
+   - --default-authentication-plugin=mysql_native_password
+```
+
+To run command inside the container use docker exec.
+`$ docker exec -it "container_name" bash`
+
+# Health Check
+Same principle with command after deployment you can set a health check or command if the container is fully running.
+
+Like for example a webserver you can check if the http port is active.
+
+```
+healthcheck:
+  test: wget --no-verbose --tries=1 --spider http://localhost:80 || exit 1
+  interval: 60s
+  retries: 5
+  start_period: 20s
+  timeout: 10s
+```
+
+If we put it all together we can create compose file like this with multiple container running in a shared virtual network.
 
 ```
 version: '3.8'
@@ -220,3 +250,31 @@ networks:
     driver: bridge
 ```
 
+# Registry
+First you need to create a account in [dockerhub](https://hub.docker.com/).
+
+Once registered login in terminal using this command.
+`docker login`
+
+This will come in handy if you will be uploading images from development team or from your own docker build to registry.
+
+To push image to registry.
+
+```
+$ docker image tag "image" image_name:tag
+$ docker push image_name:tag
+```
+
+# Logging and Debuggin
+To check the logs of a container you can use docker or compose command.
+```
+$ docker log "container_name"
+$ docker-compose logs
+$ docker-compose logs "service_name"
+
+``
+# Monitoring
+Docker is fully monitored by Zabbix.
+
+Template to use:
+1. Docker by Zabbix Agent 2
