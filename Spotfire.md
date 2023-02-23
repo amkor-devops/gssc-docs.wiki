@@ -204,3 +204,31 @@ Template used:
 1. Windows Zabbix Agent 
 2. ICMP Ping
 3. HTTPS Check
+
+# Upgrade
+Prerequisite
+1. Database Backup​
+2. Server Snapshot​
+3. Services set to manual start
+
+## Database Backup
+
+Using pg_dump in the server 
+`$ pg_dump database_name > database_name.sql`
+
+Or install Adminer that has a web interface.
+
+## Spotfire App/Web and Node Manager
+1. Download New version and unzip
+2. Navigate to "tibco\tss\*version\tools\upgrade\upgradetool.bat"
+3. Run upgrade tool.
+4. Make sure to check logs and application is working before uninstalling the older version.
+5. Run Service.
+
+
+## Rollback
+1. The database is altered every version upgrade.
+2. Restore the database backup.
+3. Uninstall the latest version installed.
+4. Run Service.
+
