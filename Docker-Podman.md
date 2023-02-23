@@ -105,7 +105,7 @@ ZBX_JAVAGATEWAYPORT: 10052
 ZBX_STARTJAVAPOLLERS: 0
 ```
 
-# Command
+### Command
 You can specify a command after deployment. It can be use also to overwrite the entry_point command.
 
 Like this example in mysql container that set configuration.
@@ -120,7 +120,7 @@ command:
 To run command inside the container use docker exec.
 `$ docker exec -it "container_name" bash`
 
-# Health Check
+### Health Check
 Same principle with command after deployment you can set a health check or command if the container is fully running.
 
 Like for example a webserver you can check if the http port is active.
