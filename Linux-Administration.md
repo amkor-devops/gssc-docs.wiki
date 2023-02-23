@@ -78,8 +78,48 @@ openssl pkcs12 -export -in server_.pem -inkey server_.key -out server_.p12 -name
 /usr/bin/keytool -importkeystore -srckeystore server_.jks -destkeystore server_.jks -deststoretype pkcs12
 ```
 
+# Disk Extend
+1. Shutdown VM and extend disk
+2. Create new partition using tools like fdisk or gparted.
+```
+$ fdisk /dev/sdX
+**p** to print the partition table
+**n** create new partition 
+**3** usually 3 but will depend on your setup
+**t** choose 8e
+**w** to write partition
+```
+3. Make the new partition as a physical volume
+```
+$ pvcreate /dev/sdaX
+```
+4. Extend the disk, used **vgdisplay** to check which Volume Group you want to extend.
+
+`$ vgextend VolGroup00 /dev/sda3 `
+
+5. Extend the Logical Volume, use **lvdisplay** to check the logical volume.
+
+`$  lvextend -l +100%FREE /dev/VolGroup00/LogVol00`
+
+6. Check disk if extended.
+
+`df -h`
 
 
+# Logging and Monitoring
+
+Syslog can enabled using **rsyslogd**. You can use existing logging of per site or you can deploy our existing dev instance.
+
+Monitoring is enabled in Zabbix.
+
+Template used:
+1. ICMP ping
+2. Linux Agent
+
+# Linux Hardening
+See this ansible script
+
+[https://github.com/amkor-devops/ansible-linux-hardening](https://github.com/amkor-devops/ansible-linux-hardening)
 
 
 
