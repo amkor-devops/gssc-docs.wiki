@@ -47,11 +47,12 @@ $ systemctl enable --now exim
 To test install s-nail or sendmail
 
 ```
-$ echo "test" | mail -s "Success" email@examplecom
+$ echo "test" | mail -s "Success" email@example.com
 ```
 
 # Upgrade 
 Package can be upgraded using dnf or yum.
+
 
 # Debugging and Logging
 All logs can be viewed in /var/log/exim.
