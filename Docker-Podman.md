@@ -1,1 +1,164 @@
-initial
+**_NOTE:_**  As of this writing please use podman as RHEL and Oracle Linux has ended support for docker. 
+
+
+# Installation
+Add docker-ce repository, refresh repo and install using yum or dnf.
+
+```
+$ sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+$ yum install docker-ce docker-ce-cli containerd.io 
+```
+
+Start Service 
+
+` systemctl enable --now docker`
+
+# Upgrade 
+Use package manager to upgrade.
+
+# Run/Build/Deploy
+To get started lets run a simple nginx webserver.
+
+`docker run --name some-nginx -d -p 8080:80 some-content-nginx`
+
+When deploying multiple container it is advisable to use a **docker-compose** tool. 
+
+Using docker compose you can also define the **network or namespace**. 
+
+### Network
+To create a manual virtual network use this command.
+
+```
+$ docker network create "network"
+```
+
+### Volume
+You can manually mount a volume by creating a specific directory or dynamically assign it.
+```
+# manual mount to a directory
+/var/opt/zabbix-server/enc:/var/lib/zabbix/enc:ro
+
+#dynamic assign
+volume_data:/var/opt/zabbix-server/enc:/var/lib/zabbix/enc:ro
+
+```
+
+
+This docker-compose will cover volume, network, port-forwardin, image, and registry.
+
+This yaml file uses a manual created network "zabbix_network". 
+
+```
+version: '3.8'
+services:
+  zabbix-mysql:
+    container_name: zabbix-mysql
+    image: mariadb:10.6
+    networks:
+      - zabbix_network
+    command:
+      - mysqld
+      - --character-set-server=utf8
+      - --collation-server=utf8_bin
+      - --default-authentication-plugin=mysql_native_password
+    environment:
+      - MYSQL_USER=zabbix
+      - MYSQL_DATABASE=zabbixdb
+      - MYSQL_PASSWORD=@mk0rzabbix987!!!
+      - MYSQL_ROOT_PASSWORD=@mk0rzabbix987!!!
+    ports:
+      - '3306:3306'
+    volumes:
+      - /var/opt/zabbix-mysql:/var/lib/mysql:rw
+        #restart: always
+
+  zabbix-server:
+    container_name: zabbix-server
+    image: zabbix/zabbix-server-mysql:ol-6.0-latest
+    networks:
+      - zabbix_network
+    ports:
+      - 10051:10051
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      #- /etc/timezone:/etc/timezone:ro 
+      - /var/opt/zabbix-server/alertscripts:/usr/lib/zabbix/alertscripts:ro
+      - /var/opt/zabbix-server/externalscripts:/usr/lib/zabbix/externalscripts:ro
+      - /var/opt/zabbix-server/export:/var/lib/zabbix/export:rw
+      - /var/opt/zabbix-server/modules:/var/lib/zabbix/modules:ro
+      - /var/opt/zabbix-server/enc:/var/lib/zabbix/enc:ro
+      - /var/opt/zabbix-server/ssh_keys:/var/lib/zabbix/ssh_keys:ro
+      - /var/opt/zabbix-server/mibs:/var/lib/zabbix/mibs:ro
+      - /var/opt/zabbix-server/snmptraps:/var/lib/zabbix/snmptraps:rw
+    environment:
+      - DB_SERVER_HOST=zabbix-mysql
+      - MYSQL_DATABASE=zabbixdb
+      - MYSQL_USER=zabbix
+      - MYSQL_PASSWORD=@mk0rzabbix987!!!
+      - MYSQL_ROOT_PASSWORD=@mk0rzabbix987!!!
+      - PHP_TZ=America/Phoenix
+    depends_on:
+      - zabbix-mysql
+        #restart: always
+
+
+  zabbix-frontend:
+    container_name: zabbix-frontend
+    image: zabbix/zabbix-web-nginx-mysql:ol-6.0-latest
+    networks:
+      - zabbix_network
+    ports:
+      - 80:8080
+      - 443:8443
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      #- /etc/timezone:/etc/timezone:ro
+      - /var/opt/zabbix-frontend/nginx/nginx.conf:/etc/nginx/conf.d/nginx.conf:rw
+      - /var/opt/zabbix-frontend/nginx:/etc/ssl/nginx:ro
+      - /var/opt/zabbix-frontend/modules/:/usr/share/zabbix/modules/:ro
+    environment:
+      - ZBX_SERVER_HOST=zabbix-server
+      - DB_SERVER_HOST=zabbix-mysql
+      - MYSQL_DATABASE=zabbixdb
+      - MYSQL_USER=zabbix
+      - MYSQL_PASSWORD=@mk0rzabbix987!!!
+      - MYSQL_ROOT_PASSWORD=@mk0rzabbix987!!!
+      - PHP_TZ=America/Phoenix
+    depends_on:
+      - zabbix-mysql
+      - zabbix-server
+        #restart: always
+  
+  zabbix-agent:
+    container_name: zabbix-agent
+    image: zabbix/zabbix-agent2:ol-6.0-latest
+    user: root
+    networks:
+      - zabbix_network
+    privileged: true
+    volumes:
+      - /var/run:/var/run
+    #ports:
+    #  - '10050:10050'
+    environment:
+      - ZBX_HOSTNAME=zabbix-agent
+      - ZBX_SERVER_HOST=zabbix-server
+    depends_on:
+      - zabbix-server
+        #restart: always
+  
+  adminer:
+    container_name: adminer
+    image: adminer
+      #restart: always
+    ports:
+      - '8000:8080'
+    networks:
+      - zabbix_network
+        #restart: always
+
+networks:
+  zabbix_network:
+    driver: bridge
+```
+
