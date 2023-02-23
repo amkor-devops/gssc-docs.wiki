@@ -12,7 +12,7 @@
 ## Nifi
 1. Download and install latest Nifi [link](https://nifi.apache.org/download.html).
 2. Unzip and extract the folder where you want the Apache Nifi to be installed. 
-3. Navigate to nifi/conf and edit nifi.properties. 
+3. Navigate to $NIFI_HOME\conf and edit nifi.properties. 
 
 `nifi.sensitive.props.key=superlong12characterkey`
 
@@ -20,7 +20,7 @@
 5. Navigate to bin directory and run batch file.
 
 ```
-$ cd {install_dir}\nifi\bin
+$ cd $NIFI_HOME\bin
 $ run-nifi.bat
 ```
 5. Open web browser http:\\\hostname:8080
@@ -84,9 +84,9 @@ popd
 # TLS/SSL Termination
 1. Make sure nifi is not running.
 
-`stop-nifi.bat`
+`$ stop-nifi.bat`
 
-2. Navigate to nifi/conf and edit nifi.properties. 
+2. Navigate to$NIFI_HOMEconf and edit nifi.properties. 
 
 ```
 nifi.remote.input.secure=true
@@ -107,12 +107,12 @@ nifi.security.truststorePasswd=strongpassword
 3. Open a terminal.
 4. Navigate to bin directory and run batch file.
 ```
-$ cd {install_dir}\nifi\bin
+$ cd $NIFI_HOME\bin
 $ run-nifi.bat
 ```
 
 5. On the first run with HTTP configured. Nifi will generate admin and password.
-6. Navigate to logs and open nifi-app.log.
+6. Navigate to $NIFI_HOME\logs and open nifi-app.log.
 ```
 Generated Username [USERNAME]
 Generated Password [PASSWORD]
@@ -482,6 +482,37 @@ nifi.performance.tracking.percentage=0
 #   nifi.nar.library.provider.nifi-registry.implementation=org.apache.nifi.registry.extension.NiFiRegistryNarProvider
 #   nifi.nar.library.provider.nifi-registry.url=http://localhost:18080
 ```
+
+
+# Drivers
+1. Depending on the developers requirement. Since Nifi is running on JAVA most drivers are in JDBC format. 
+
+For MSSQL download [this](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server?view=sql-server-ver16).
+
+For Oracle download [this](https://www.oracle.com/ph/database/technologies/appdev/jdbc-downloads.html).
+
+2. Create a Driver directory in the Nifi installation directory and copy these files.
+
+
+# Backup and Upgrade
+1. Make a copy of the following
+```
+$NIFI_HOME/conf/flow.xml.gz
+$NIFI_HOME/conf/nifi.properties
+
+# specially the props.key
+# nifi.sensitive.props.key
+
+$NIFI_HOME/conf
+$NIFI_HOME/content_repository
+$NIFI_HOME/flowfile_repository
+$NIFI_HOME/provenance_repository
+```
+
+2. Download and extract latest Nifi.
+3. Copy backup file to extracted directory.
+4. Start Nifi.
+
 
 # Logging and Monitoring
 Logs can be found in Nifi\logs. But this logs only the mostly process of tomcat.
