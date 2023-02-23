@@ -83,6 +83,9 @@ popd
 
 # TLS/SSL Termination
 1. Make sure nifi is not running.
+
+`stop-nifi.bat`
+
 2. Navigate to nifi/conf and edit nifi.properties. 
 
 ```
