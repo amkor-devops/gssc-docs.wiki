@@ -23,6 +23,9 @@ primary_hostname = hostname/fqdn
 domainlist local_domains = @ : localhost : localhost.localdomain : hostname/fqdn
 hostlist relay_from_hosts = /etc/exim/allowed_hosts
 
+#tls_certificate = /etc/pki/tls/certs/exim.pem
+#tls_pricatekey = /etc/pki/tls/pricate/exim.key
+
 smarthost:
   driver = manualroute
   domains = amkor.com
