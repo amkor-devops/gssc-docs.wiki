@@ -90,10 +90,117 @@ Node Manager Communication port: 9443​
 **_NOTE:_** In a production environment, it is not advisable to run the node manager and the Spotfire Server on the same computer. However, if you are installing the node manager on the same computer as the server, this port must be different than the Spotfire Server backend communication port.​
 
 # Web/App TLS/SSL Termination
-1. 
+1. Copy certificate and key to {install_dir}\tss\11.4.5\tomcat\certs.
+2. Edit tomcat configuration {install_dir}\tss\11.4.5\tomcat\conf\server.xml
+3. Uncomment Connector port="443"and comment Connector port="80".
+4. Edit SSLHost Config
+```
+<Certificate certificateKeystoreFile="./certs/server.p12"
+                     certificateKeystorePassword="strongpassword"
+                     certificateKeystoreType="PKCS12"
+                     certificateKeyAlias="server" />
+```
+
+
+Sample server.xml config file.
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="9005" shutdown="SHUTDOWN">
+  <Listener className="com.spotfire.server.tomcat.StartupCheckListener" />
+  <Service name="Spotfire">
+<!--
+    <Connector port="80"
+               protocol="org.apache.coyote.http11.Http11NioProtocol"
+               maxHttpHeaderSize="65536"
+               connectionTimeout="30000"
+               enableLookups="false"
+               URIEncoding="UTF-8"
+               disableUploadTimeout="true"
+               server="TIBCO Spotfire Server"
+               compression="on"
+               compressibleMimeType="text/html,text/xml,text/plain,text/css,application/json,application/javascript,image/svg+xml,application/xml"
+               acceptorThreadCount="2"
+               keepAliveTimeout="30000"
+               maxKeepAliveRequests="-1"
+               maxThreads="2000" />
+-->
+    <!-- Please note that if you add any other attributes to this connector these will not have effect -->
+    <Connector port="9080"
+               protocol="org.apache.coyote.http11.Http11NioProtocol"
+               connectorType="registration"
+               bindOnInit="false" />
+
+    <!-- Please note that if you add any other attributes to this connector these will not have effect -->
+    <Connector port="9443"
+               protocol="org.apache.coyote.http11.Http11NioProtocol"
+               connectorType="backend"
+               bindOnInit="false" />
+
+    <!-- Enable this connector if you want to use HTTPS -->
+    
+    <Connector port="443"
+               protocol="org.apache.coyote.http11.Http11NioProtocol"	
+               maxHttpHeaderSize="65536"
+               connectionTimeout="30000"
+               enableLookups="false"
+               URIEncoding="UTF-8"
+               disableUploadTimeout="true"
+               server="TIBCO Spotfire Server"
+               compression="on"
+               compressibleMimeType="text/html,text/xml,text/plain,text/css,application/json,application/javascript,image/svg+xml,application/xml"
+               acceptorThreadCount="2"
+               keepAliveTimeout="30000"
+               maxKeepAliveRequests="-1"
+               maxThreads="2000"
+               SSLEnabled="true"
+               scheme="https"
+               secure="true">
+      <SSLHostConfig certificateVerification="none"
+                     sslProtocol="TLS" -->
+                     protocols="TLSv1.2+TLSv1.3"
+                     honorCipherOrder="true"
+                     ciphers="TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384,TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384,TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256,TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256">
+        <Certificate certificateKeystoreFile="./certs/server.p12"
+                     certificateKeystorePassword="strongpassword"
+                     certificateKeystoreType="PKCS12"
+                     certificateKeyAlias="server" />
+      </SSLHostConfig>
+    </Connector>
+   
+
+    <Engine name="Spotfire" defaultHost="localhost" jvmRoute="server-srv" >
+
+      <Host name="localhost"
+            appBase="webapps"
+            deployOnStartup="true"
+            autoDeploy="false"
+            unpackWARs="false">
+
+        <Context docBase="ROOT"
+                 path=""
+                 reloadable="false" />
+
+        <Valve className="org.apache.catalina.valves.ErrorReportValve" 
+               showReport="false" 
+               showServerInfo="false" />
+
+      </Host>
+    </Engine>
+  </Service>
+</Server>
+
+```
 
 # Package Deployment
 1. Unzip deploy package "TIB_sfire_deploy_11.4.2".​
-2. Login to Web Application http://hostname.​
+2. Login to Web Application https://hostname.​
 3. Navigate to Deployments & Packages, click on "Add Package" and navigate to the file extracted "Spotfire.Dxp.sdn".​
 4. Click "Save Area" and Tick "Force Client Update".​
+
+# Logging and Monitoring
+Spotfire is fully monitored in Zabbix.
+
+Template used:
+1. Windows Zabbix Agent 
+2. ICMP Ping
+3. HTTPS Check
