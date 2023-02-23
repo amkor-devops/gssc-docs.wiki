@@ -11,7 +11,7 @@ $ yum install docker-ce docker-ce-cli containerd.io
 
 Start Service 
 
-` systemctl enable --now docker`
+`$ systemctl enable --now docker`
 
 # Upgrade 
 Use package manager to upgrade.
@@ -19,7 +19,7 @@ Use package manager to upgrade.
 # Run - Deploy
 To get started lets run a simple nginx webserver.
 
-`docker run --name some-nginx -d -p 8080:80 nginx:latest`
+`$ docker run --name some-nginx -d -p 8080:80 nginx:latest`
 
 When deploying multiple container it is advisable to use a **docker-compose** tool. 
 
