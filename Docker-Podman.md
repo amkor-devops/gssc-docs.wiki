@@ -19,7 +19,7 @@ Use package manager to upgrade.
 # Run - Deploy
 To get started lets run a simple nginx webserver.
 
-`docker run --name some-nginx -d -p 8080:80 some-content-nginx`
+`docker run --name some-nginx -d -p 8080:80 nginx:latest`
 
 When deploying multiple container it is advisable to use a **docker-compose** tool. 
 
