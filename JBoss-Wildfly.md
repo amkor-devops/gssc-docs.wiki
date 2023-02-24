@@ -1,4 +1,4 @@
-**_Note:_** Use WIldfly 26 - last version that support JAVA 8. In this documentation standalone mode is configured.
+**_Note:_** Use Wildfly 26 - last version that support JAVA 8. In this documentation standalone mode is configured.
 # Installation
 Prerequisite
 1. JRE
