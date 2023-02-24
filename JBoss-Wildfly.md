@@ -36,8 +36,8 @@ $ ln -s /opt/wildfly-26.1.3 /opt/wildfly
 8. Access Web UI and Admin Console using;
 
 ```
-http:///hostname:8080
-http:///hostname:9990
+http://hostname:8080
+http://hostname:9990
 ```
 
 # TLS/SSL Termination
@@ -67,8 +67,8 @@ http:///hostname:9990
 
 3. Start Service and access Web-UI.
 ```
-https:///hostname:8443
-https:///hostname:9993
+https://hostname:8443
+https://hostname:9993
 ```
 
 standalone.xml
