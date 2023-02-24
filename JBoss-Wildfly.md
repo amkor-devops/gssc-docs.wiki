@@ -40,7 +40,7 @@ http:///hostname:9990
 ```
 
 # TLS/SSL Termination
-
+1. Add cert
 
 # Backup
 Setup rclone/rsync and backup wildfly directory to a backup location.
@@ -60,6 +60,13 @@ Setup rclone/rsync and backup wildfly directory to a backup location.
 6. Run service and check logs.
 
 # Monitoring and Logging
+Logs can be found in /opt/wildfly/standalone/log. But this logs mostly process of tomcat.
 
+Syslog or additional log would need additional tweak from the application owner.
 
+Monitoring is enabled in Zabbix, please make sure Zabbix Java Gateway is enabled.
 
+Template used:
+1. Linux Zabbix Agent
+2. ICMP Ping
+3. Wildfly by JMX
