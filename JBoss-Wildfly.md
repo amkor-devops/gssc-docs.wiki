@@ -6,24 +6,49 @@ Prerequisite
 
 ## Java Runtime Environment
 1. Wildfly support from Java 8 to latest.
-2. Download Latest Java 8 Build [JRE](https://www.azul.com/downloads/?package=jdk#download-openjdk).
-3. Install Java.
-4. Optional - add java directory to PATH.
+2. Install Java 8 using package manager.
+3. Optional - add java directory to PATH.
 
 ## Wildfly - Jboss
 1. Download and install latest Wildfly [link](https://www.wildfly.org/downloads/).
 2. Unzip and extract the folder to /opt/.
-3. Create symlink lder to /opt/.
-3. Create symlinkm.
+3. Create symlink.
 ```
 $ mkdir -p /opt/wildfly
 $ ln -s /opt/wildfly-26.1.3 /opt/wildfly
 ```
 4. Copy systemd file to /etc/systemd/system.
+
 `$ cp /opt/wildfly/docs/contrib/scripts/systemd/wildfly.service /etc/systemd/system`
 
 5. Copy wildfly launch script to /opt/wildfly/bin.
 
 `$ cp /opt/wildfly/docs/contrib/scripts/systemd/launch.sh /opt/wildfly/bin/`
 
-6. 
+6. Navigate to /opt/wilfly/bin and run add-user.sh to create a admin user.
+
+`$ ./add-user.sh`
+
+7. Start Wildfly service.
+`$ systemctl enable --now widlfly.service`
+
+8. Access Web UI and Admin Console using;
+
+```
+http:///hostname:8080
+http:///hostname:9990
+```
+
+# TLS/SSL Termination
+
+
+# Backup
+
+
+# Upgrade - Migration
+
+
+# Monitoring and Logging
+
+
+
