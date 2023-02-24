@@ -43,10 +43,21 @@ http:///hostname:9990
 
 
 # Backup
-
+Setup rclone/rsync and backup wildfly directory to a backup location.
 
 # Upgrade - Migration
+1. Make sure to backup current running wildfly instance.
+2. Clone migration [tool](https://github.com/wildfly/wildfly-server-migration).
 
+`git clone https://github.com/wildfly/wildfly-server-migration`
+
+3. Download latest version and unzip in /opt/.
+4. Make sure to upgrade JRE if needed.
+5. Run migration tool.
+
+`$ ./jboss-server-migration.sh -s /opt/wildfly-old -t /opt/wildfly-new`
+
+6. Run service and check logs.
 
 # Monitoring and Logging
 
