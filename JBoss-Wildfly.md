@@ -30,6 +30,7 @@ $ ln -s /opt/wildfly-26.1.3 /opt/wildfly
 `$ ./add-user.sh`
 
 7. Start Wildfly service.
+
 `$ systemctl enable --now widlfly.service`
 
 8. Access Web UI and Admin Console using;
@@ -47,14 +48,14 @@ http:///hostname:9990
             <tls>
                 <key-stores>
                     <key-store name="applicationKS">
-                        <credential-reference clear-text="Amkor123!"/>
+                        <credential-reference clear-text="strongpassword"/>
                         <implementation type="PKCS12"/>
-                        <file path="musapxid01.p12" relative-to="jboss.server.config.dir"/>
+                        <file path="server.p12" relative-to="jboss.server.config.dir"/>
                     </key-store>
                 </key-stores>
                 <key-managers>
                     <key-manager name="applicationKM" key-store="applicationKS">
-                        <credential-reference clear-text="Amkor123!"/>
+                        <credential-reference clear-text="strongpassword"/>
                     </key-manager>
                 </key-managers>
                 <server-ssl-contexts>
