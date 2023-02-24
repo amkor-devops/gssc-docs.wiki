@@ -14,10 +14,16 @@ Prerequisite
 1. Download and install latest Wildfly [link](https://www.wildfly.org/downloads/).
 2. Unzip and extract the folder to /opt/.
 3. Create symlink lder to /opt/.
-3. Create symlink 
+3. Create symlinkm.
 ```
 $ mkdir -p /opt/wildfly
 $ ln -s /opt/wildfly-26.1.3 /opt/wildfly
 ```
+4. Copy systemd file to /etc/systemd/system.
+`$ cp /opt/wildfly/docs/contrib/scripts/systemd/wildfly.service /etc/systemd/system`
 
-4. 
+5. Copy wildfly launch script to /opt/wildfly/bin.
+
+`$ cp /opt/wildfly/docs/contrib/scripts/systemd/launch.sh /opt/wildfly/bin/`
+
+6. 
