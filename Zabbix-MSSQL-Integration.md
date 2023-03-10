@@ -6,11 +6,11 @@ Reference [https://www.zabbix.com/integrations/mssql](https://www.zabbix.com/int
 
 Grant user read permissions to the sysjobschedules, sysjobhistory, sysjobs tables.
 
-**___use msdb;___**
-**___GRANT SELECT ON OBJECT::msdb.dbo.sysjobs TO zbx_monitor___**
-**___GRANT SELECT ON OBJECT::msdb.dbo.sysjobservers TO zbx_monitor___**
-**___GRANT SELECT ON OBJECT::msdb.dbo.sysjobactivity TO zbx_monitor___**
-**___GRANT EXECUTE ON OBJECT::msdb.dbo.agent_datetime TO zbx_monitor___**
+`**___use msdb;___**`
+`**___GRANT SELECT ON OBJECT::msdb.dbo.sysjobs TO zbx_monitor___**`
+`**___GRANT SELECT ON OBJECT::msdb.dbo.sysjobservers TO zbx_monitor___**`
+`**___GRANT SELECT ON OBJECT::msdb.dbo.sysjobactivity TO zbx_monitor___**`
+`**___GRANT EXECUTE ON OBJECT::msdb.dbo.agent_datetime TO zbx_monitor___**`
 
 2.Request information to add MSSQL Server to Zabbix monitoring
 **- Hostname/IP Address**
