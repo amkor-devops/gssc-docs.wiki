@@ -13,8 +13,6 @@ Grant user read permissions to the sysjobschedules, sysjobhistory, sysjobs table
 **___GRANT EXECUTE ON OBJECT::msdb.dbo.agent_datetime TO zbx_monitor___**
 
 2.Request information to add MSSQL Server to Zabbix monitoring
-        
-***
 **- Hostname/IP Address**
 	* **- PORT (if non-default TCP used 1433)**
 	* **- Instance Name**
