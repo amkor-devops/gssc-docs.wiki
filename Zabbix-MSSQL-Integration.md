@@ -1,10 +1,10 @@
 # MSSQL by ODBC
 
-Reference [Documentation](https://www.zabbix.com/integrations/mssql)
+Reference [https://www.zabbix.com/integrations/mssql](https://www.zabbix.com/integrations/mssql)
 
-1.Setup db user and provide necessary permissions. TSQL to create and grant monitoring user appropriate permissions
+> 1.Setup db user and provide necessary permissions. TSQL to create and grant monitoring user appropriate permissions
 
-Grant user read permissions to the sysjobschedules, sysjobhistory, sysjobs tables.
+> Grant user read permissions to the sysjobschedules, sysjobhistory, sysjobs tables.
 
 **___use msdb;___**
 **___GRANT SELECT ON OBJECT::msdb.dbo.sysjobs TO zbx_monitor___**
