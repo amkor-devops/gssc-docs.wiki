@@ -111,7 +111,7 @@ $ pvcreate /dev/sdaX
 
 8. Check disk if extended.
 
-`df -h`
+```df -h```
 
 # Logging and Monitoring
 
