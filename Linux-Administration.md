@@ -101,10 +101,17 @@ $ pvcreate /dev/sdaX
 
 `$  lvextend -l +100%FREE /dev/VolGroup00/LogVol00`
 
-6. Check disk if extended.
+6. Show size and file system type
+
+`df -hT | grep mapper`
+
+7. Change display to actual size
+
+`sudo xfs_growfs /`
+
+8. Check disk if extended.
 
 `df -h`
-
 
 # Logging and Monitoring
 
